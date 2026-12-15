@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Country Risk Lookup | International Risk and Safety | UT Dallas</title>
+<style>
+  :root { --orange:#d97b2b; --green:#154734; --ink:#1f2328; --muted:#5b636b; --line:#d7dbe0; --bg:#f5f6f8;
+          --l1:#2e7d32; --l2:#e0a800; --l3:#e8710a; --l4:#c62828; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header.site { background:var(--green); color:#fff; padding:18px 24px; }
+  header.site h1 { margin:0; font-size:1.4rem; }
+  header.site p { margin:4px 0 0; opacity:.85; font-size:.95rem; }
+  main { max-width:1100px; margin:24px auto; padding:0 16px 48px; }
+  .panel { background:#fff; border:1px solid var(--line); margin-bottom:20px; }
+  .panel > h2 { margin:0; background:var(--orange); color:#fff; font-size:1.05rem; padding:6px 12px; }
+  .panel .body { padding:18px 16px; }
+  .controls { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; }
+  label { font-weight:600; margin-right:8px; }
+  select { font-size:1rem; padding:8px 10px; min-width:300px; max-width:100%; border:1px solid #aab1b8; border-radius:4px; background:#fff; }
+  button { font:inherit; font-weight:600; padding:8px 14px; border:1px solid var(--line); border-radius:4px; background:#f1f2f4; cursor:pointer; }
+  .muted { color:var(--muted); }
+  .stamp { font-weight:700; font-size:1.05rem; margin:0 0 12px; }
+  .title { display:flex; align-items:center; gap:12px; margin:0 0 4px; }
+  .title .flag { font-size:2.2rem; line-height:1; }
+  .title h3 { margin:0; font-size:1.35rem; }
+  .hero { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .card h4 { margin:0 0 8px; font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .level-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .badge { display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:36px; padding:0 10px; border-radius:6px; font-weight:800; color:#fff; font-size:1.1rem; }
+  .badge.l1{background:var(--l1)} .badge.l2{background:var(--l2);color:#222} .badge.l3{background:var(--l3)} .badge.l4{background:var(--l4)}
+  .big { font-size:2rem; font-weight:800; }
+  .meter { height:10px; background:#eceef1; border-radius:5px; overflow:hidden; margin-top:6px; }
+  .meter > span { display:block; height:100%; border-radius:5px; }
+  .callout { border-left:5px solid var(--l1); background:#f7faf7; padding:10px 14px; margin:14px 0; }
+  .callout.warn { border-color:var(--l3); background:#fff8f1; }
+  .callout.stop { border-color:var(--l4); background:#fdf3f3; }
+  h3.sec { font-size:1.1rem; margin:24px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--orange); }
+  .profiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px 24px; }
+  .profile .row { display:flex; justify-content:space-between; font-size:.95rem; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; }
+  .fact { border:1px solid var(--line); border-radius:6px; padding:10px 12px; }
+  .fact .k { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+  .fact .v { font-weight:600; }
+  .fact .y { font-size:.8rem; color:var(--muted); }
+  .detail-group { border:1px solid var(--line); border-radius:8px; margin-bottom:12px; }
+  .detail-group > h4 { margin:0; padding:10px 14px; background:#f7f8fa; border-bottom:1px solid var(--line); }
+  .rp { display:grid; grid-template-columns:1fr 1fr; gap:0 24px; padding:8px 14px; }
+  .rp .hd { font-weight:700; padding:6px 0; } .rp .hd.r { color:var(--l4); } .rp .hd.p { color:var(--l1); }
+  .rp .cell { padding:8px 0; border-top:1px solid #eef0f2; }
+  .sec-box { border:1px solid var(--line); border-radius:8px; margin:14px 0; }
+  .sec-box > summary { cursor:pointer; padding:12px 16px; background:#f7f8fa; border-radius:8px; list-style:none; display:flex; flex-direction:column; }
+  .sec-box[open] > summary { border-bottom:1px solid var(--line); border-radius:8px 8px 0 0; }
+  .sec-title { font-weight:700; font-size:1.08rem; }
+  .sec-sub { font-size:.9rem; }
+  .sec-body { padding:12px 16px; }
+  .subhead { margin:14px 0 6px; font-size:1rem; color:var(--green); }
+  .count { display:inline-block; min-width:22px; padding:0 6px; border-radius:11px; background:#eceef1; font-size:.8rem; text-align:center; margin-left:6px; }
+  .visa { border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-bottom:10px; }
+  .visa-type { font-weight:700; margin-bottom:8px; }
+  .profiles-detail { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .pcard { border:1px solid var(--line); border-radius:6px; padding:10px 12px; }
+  .pcard .row { display:flex; justify-content:space-between; }
+  .pcard p { margin:8px 0 0; font-size:.95rem; }
+  ul.do li::marker { content:"✓  "; color:var(--l1); }
+  ul.dont li::marker { content:"✗  "; color:var(--l4); }
+  @media print { .sec-box > summary { background:none; } }
+  .legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:8px 0 0; padding:0; list-style:none; }
+  .legend li { display:flex; align-items:center; gap:8px; font-size:.95rem; }
+  .legend .badge { min-width:28px; height:28px; font-size:.95rem; }
+  a { color:#0b5cad; }
+  footer { font-size:.85rem; color:var(--muted); text-align:center; margin-top:12px; }
+  @media (max-width:700px){ .hero,.rp{ grid-template-columns:1fr; } }
+  @media print { header.site,.controls button{display:none!important} body{background:#fff} .panel{border:none} }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>Country Risk Lookup</h1>
+  <p>International Risk and Safety, The University of Texas at Dallas</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Select Country</h2>
+    <div class="body controls">
+      <div>
+        <label for="country">Select the country</label>
+        <select id="country"><option value="">Loading countries…</option></select>
+      </div>
+      <button type="button" onclick="window.print()">🖨 Print Report</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>International Risk and Safety</h2>
+    <div class="body">
+      <p class="stamp" id="stamp"></p>
+      <div id="report"><p class="muted">Select a country above to see its current risk and safety information.</p></div>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin:24px 0">
+      <p><strong>What the levels mean</strong></p>
+      <ul class="legend">
+        <li><span class="badge l1">1</span> Exercise Normal Precautions</li>
+        <li><span class="badge l2">2</span> Exercise Increased Caution</li>
+        <li><span class="badge l3">3</span> Reconsider Travel</li>
+        <li><span class="badge l4">4</span> Do Not Travel</li>
+      </ul>
+      <p style="margin-top:16px">Risk levels combine official government travel advisories. Where governments disagree, the range from the lowest to the highest level is shown. International Risk and Safety reviews these values on a regular basis; values are subject to change without prior notice. The International Oversight Committee (IOC) may determine that a destination has significant health, safety, or security risks even if this is not reflected in the values shown here. Learn more about UTD <a href="https://ie.utdallas.edu/rs/assess-risks/hrr/" target="_blank" rel="noopener">High Risk Regions</a>.</p>
+      <p>If you have any questions, or see the need for an update, please contact International Risk and Safety at <a href="mailto:IRSO@utdallas.edu">IRSO@utdallas.edu</a>.</p>
+    </div>
+  </section>
+  <footer>Country risk data provided by AdvisoryAtlas. For information purposes only.</footer>
+</main>
+
+<script>
+var DATA_URL = "data/countries.json";          // list of all countries (refreshed daily)
+var DETAIL_URL = "data/countries/{code}.json";  // optional per-country detail sections
+var LEVEL_TEXT = {1:"Exercise Normal Precautions",2:"Exercise Increased Caution",3:"Reconsider Travel",4:"Do Not Travel"};
+var PROFILE_LABELS = {solo_traveler:"Solo traveler",female_traveler:"Female traveler",family_traveler:"Family traveler",lgbtq_traveler:"LGBTQ+ traveler",business_traveler:"Business traveler",accessibility:"Accessibility",senior_traveler:"Senior traveler",budget_traveler:"Budget traveler",adventure_traveler:"Adventure traveler",digital_nomad:"Digital nomad",luxury_traveler:"Luxury traveler"};
+var sel = document.getElementById("country"), report = document.getElementById("report"), stamp = document.getElementById("stamp");
+var COUNTRIES = [];
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function badge(n){ return '<span class="badge l'+n+'">'+n+'</span>'; }
+function scoreColor(v){ return v>=75?"var(--l1)":v>=55?"var(--l2)":v>=35?"var(--l3)":"var(--l4)"; }
+function fmtDate(d){ try { return new Date(d).toLocaleDateString("en-US",{year:"numeric",month:"numeric",day:"numeric"}); } catch(e){ return d; } }
+var langNames = (window.Intl && Intl.DisplayNames) ? new Intl.DisplayNames(["en"],{type:"language"}) : null;
+function lang(c){ try { return langNames ? langNames.of(c) : c; } catch(e){ return c; } }
+
+function guidance(max, name){
+  if (max >= 4) return '<div class="callout stop"><strong>Is UTD travel allowed to '+esc(name)+'?</strong> At least one government advises <strong>Do Not Travel</strong> for all or part of '+esc(name)+'. Destinations at this level may be designated High Risk; check the UTD <a href="https://ie.utdallas.edu/rs/assess-risks/hrr/" target="_blank" rel="noopener">High Risk Regions</a> list and submit a <a href="https://ie.utdallas.edu/rs/assess-risks/risk-authorization-request/" target="_blank" rel="noopener">Risk Authorization Request</a> before making travel arrangements.</div>';
+  if (max === 3) return '<div class="callout warn"><strong>Is UTD travel allowed to '+esc(name)+'?</strong> At least one government advises travelers to <strong>reconsider travel</strong>. Check whether the destination is on the UTD <a href="https://ie.utdallas.edu/rs/assess-risks/hrr/" target="_blank" rel="noopener">High Risk Regions</a> list; if it is, a <a href="https://ie.utdallas.edu/rs/assess-risks/risk-authorization-request/" target="_blank" rel="noopener">Risk Authorization Request</a> is required before departure.</div>';
+  return '<div class="callout"><strong>Is UTD travel allowed to '+esc(name)+'?</strong> Yes. The destination does not present at this time extreme risks. This does not mean there are no risks. It is a best practice to assess risks before travel. The IOC may withdraw travel approval at any time if the destination becomes High Risk.</div>';
+}
+
+function fact(k, v, y){ return v==null||v==="" ? "" : '<div class="fact"><div class="k">'+esc(k)+'</div><div class="v">'+v+'</div>'+(y?'<div class="y">'+esc(y)+'</div>':'')+'</div>'; }
+
+function render(code){
+  var c = COUNTRIES.find(function(x){ return x.code === code; });
+  if (!c){ report.innerHTML = '<p class="muted">Select a country above to see its current risk and safety information.</p>'; stamp.textContent=""; return; }
+  stamp.textContent = new Date().toLocaleString("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+  var min = c.risk_level_min, max = c.risk_level_max || min, s = c.stats || {};
+  var h = '';
+  h += '<div class="title"><span class="flag">'+esc(c.flag)+'</span><div><h3>Country Status Report for '+esc(c.name)+'</h3><div class="muted">'+esc([c.region, c.capital ? "Capital: "+c.capital : ""].filter(Boolean).join(" · "))+'</div></div></div>';
+  if (c.last_risk_change) h += '<p>The most recent change in the risk level for '+esc(c.name)+' occurred on '+esc(fmtDate(c.last_risk_change))+'.</p>';
+
+  h += '<div class="hero">';
+  h += '<div class="card"><h4>Risk level</h4><div class="level-row">'+badge(min)+(max!==min?'<span>to</span>'+badge(max):'')+'</div>'+
+       '<div style="margin-top:8px;font-weight:600">'+(max!==min? 'Level '+min+' to Level '+max+': '+LEVEL_TEXT[min]+' to '+LEVEL_TEXT[max] : 'Level '+min+': '+LEVEL_TEXT[min])+'</div></div>';
+  if (c.safety_index!=null) h += '<div class="card"><h4>Safety index</h4><div class="big">'+esc(c.safety_index)+'<span class="muted" style="font-size:1rem;font-weight:400"> / 100</span></div><div class="meter"><span style="width:'+Math.max(0,Math.min(100,c.safety_index))+'%;background:'+scoreColor(c.safety_index)+'"></span></div></div>';
+  h += '</div>';
+  h += guidance(max, c.name);
+
+  h += '<div id="detail"></div>';
+
+  var p = c.traveler_profile_scores || {};
+  var keys = Object.keys(PROFILE_LABELS).filter(function(k){ return p[k]!=null; });
+  if (keys.length){
+    h += '<div id="profiles-basic"><h3 class="sec">Advice by traveler profile</h3><p class="muted" style="margin-top:0">Score out of 100. Higher means fewer concerns for that type of traveler.</p><div class="profiles">';
+    keys.forEach(function(k){ h += '<div class="profile"><div class="row"><span>'+PROFILE_LABELS[k]+'</span><strong>'+p[k]+'</strong></div><div class="meter"><span style="width:'+p[k]+'%;background:'+scoreColor(p[k])+'"></span></div></div>'; });
+    h += '</div></div>';
+  }
+
+  var el = s.electricity && s.electricity.value;
+  var tz = (c.timezones||[]).map(function(t){ return t.standard_time; }).filter(function(v,i,a){ return v && a.indexOf(v)===i; }).join(", ");
+  h += '<h3 class="sec">Practical information</h3><div class="facts">' +
+    fact("Capital", esc(c.capital)) +
+    fact("Population", c.population ? Number(c.population).toLocaleString("en-US") : "") +
+    fact("Languages", esc((c.languages||[]).map(lang).join(", "))) +
+    fact("Currency", c.currency ? esc(c.currency.name+" ("+c.currency.code+(c.currency.symbol?", "+c.currency.symbol:"")+")") : "") +
+    fact("Time zone", esc(tz)) +
+    fact("Driving side", s.driving_side ? esc(s.driving_side.value) : "") +
+    fact("Electricity", el ? esc("Plug types "+(el.plugs||[]).join(", ")+" · "+el.voltage+" · "+el.frequency) : "") +
+    '</div>';
+
+  function stat(label, key, fmt){ var v = s[key]; return v && v.value!=null ? fact(label, esc(fmt(v.value)), v.year ? "Year: "+v.year : "") : ""; }
+  h += '<h3 class="sec">Key indicators</h3><div class="facts">' +
+    stat("Homicide rate", "homicide_rate", function(v){ return v+" per 100,000"; }) +
+    stat("Political stability", "political_stability", function(v){ return v+" (scale −2.5 to +2.5)"; }) +
+    stat("Life expectancy", "life_expectancy", function(v){ return v+" years"; }) +
+    stat("GDP per capita", "gdp_per_capita", function(v){ return "$"+Math.round(v).toLocaleString("en-US"); }) +
+    stat("Inflation rate", "inflation_rate", function(v){ return v+"%"; }) +
+    stat("Internet users", "internet_users", function(v){ return v+"% of population"; }) +
+    '</div>';
+
+  report.innerHTML = h;
+  loadDetail(code);
+}
+
+/* Full per-country report, refreshed daily into data/countries/{code}.json */
+function md(t){
+  // AdvisoryAtlas text uses **bold** and [text](tel:...) markdown. Keep phone links, drop any other links.
+  var h = esc(t);
+  h = h.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  h = h.replace(/\[([^\]]+)\]\((tel:[+0-9\-\s()]+)\)/g, '<a href="$2">$1</a>');
+  h = h.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+  return h;
+}
+function list(items, cls){ return (items&&items.length) ? '<ul class="'+(cls||"")+'">'+items.map(function(x){ return "<li>"+md(x)+"</li>"; }).join("")+"</ul>" : ""; }
+function section(title, sub, body){ return body ? '<details class="sec-box" open><summary><span class="sec-title">'+esc(title)+'</span>'+(sub?'<span class="muted sec-sub">'+esc(sub)+'</span>':'')+'</summary><div class="sec-body">'+body+'</div></details>' : ""; }
+function sub(t){ return '<h4 class="subhead">'+esc(t)+'</h4>'; }
+var ENTRY_LABELS = {passport_validity_needed:"Passport validity",blank_pages_required:"Blank passport pages",dual_citizenship_policy:"Dual citizenship",proof_of_onward_travel:"Proof of onward travel",currency_limit_declaration:"Currency declaration",drone_usage_law:"Drones"};
+
+function loadDetail(code){
+  fetch(DETAIL_URL.replace("{code}", code)).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    if (sel.value !== code) return;
+    var h = "";
+    if (d.comprehensive_summary || d.short_summary) h += section("Overview", "", "<p>"+md(d.comprehensive_summary || d.short_summary)+"</p>");
+
+    var sa = d.security_analysis || [];
+    if (sa.length){
+      var b = "";
+      sa.forEach(function(g){
+        b += '<div class="detail-group"><h4>'+esc(g.category)+' <span class="count">'+(g.items||[]).length+'</span></h4><div class="rp"><div class="hd r">Risk</div><div class="hd p">Recommended precaution</div>';
+        (g.items||[]).forEach(function(it){ b += '<div class="cell">⚠️ '+md(it.risk)+'</div><div class="cell">✅ '+md(it.recommendation||it.precaution)+'</div>'; });
+        b += '</div></div>';
+      });
+      h += section("Safety and security", "Key risks and recommended precautions", b);
+    }
+
+    var hr = d.health_risks || {}, v = hr.vaccination || {}, hb = "";
+    if (hr.diseases&&hr.diseases.length) hb += sub("Diseases") + list(hr.diseases);
+    if (hr.outbreaks&&hr.outbreaks.length) hb += sub("Outbreaks and alerts") + list(hr.outbreaks);
+    if (hr.food_water_safety&&hr.food_water_safety.length) hb += sub("Food and water safety") + list(hr.food_water_safety);
+    if (hr.environmental&&hr.environmental.length) hb += sub("Environmental hazards") + list(hr.environmental);
+    if (hr.medical_care) hb += sub("Medical care") + "<p>"+md(hr.medical_care)+"</p>";
+    var vb = (v.required&&v.required.length? "<p><strong>Required</strong></p>"+list(v.required):"") +
+             (v.recommended_for_most&&v.recommended_for_most.length? "<p><strong>Recommended for most travelers</strong></p>"+list(v.recommended_for_most):"") +
+             (v.recommended_for_some&&v.recommended_for_some.length? "<p><strong>Recommended for some travelers</strong></p>"+list(v.recommended_for_some):"") +
+             (v.notes? '<p class="muted">'+md(v.notes)+"</p>":"");
+    if (vb) hb += sub("Vaccinations") + vb;
+    h += section("Health", "Diseases, food and water, medical care and vaccinations", hb);
+
+    var eb = "";
+    (d.visa_types_matrix||[]).forEach(function(x){
+      eb += '<div class="visa"><div class="visa-type">'+esc(x.type)+' visa</div><div class="facts">' +
+        fact("Requirement", md(x.requirement)) + fact("Stay limit", md(x.stay_limit)) + fact("Cost", md(x.cost_estimate)) + fact("Conditions", md(x.conditions)) +
+        '</div>' + list(x.visa_info_formatted) + '</div>';
+    });
+    var el = d.entry_legal_compliance || {}, ek = Object.keys(el).filter(function(k){ return el[k]!=null && el[k]!==""; });
+    if (ek.length) eb += sub("Entry and legal requirements") + '<div class="facts">' + ek.map(function(k){ return fact(ENTRY_LABELS[k] || k.replace(/_/g," "), md(el[k])); }).join("") + '</div>';
+    h += section("Visa and entry requirements", "Requirements can differ by passport; confirm before travel", eb);
+
+    h += section("Emergency contacts", "", list(d.emergency_contacts));
+
+    var ti = d.traveler_insights || {};
+    h += section("Common scams and tourist traps", "", list(ti.scams));
+    var et = (ti.etiquette_do&&ti.etiquette_do.length? sub("Do")+list(ti.etiquette_do,"do"):"") + (ti.etiquette_dont&&ti.etiquette_dont.length? sub("Don't")+list(ti.etiquette_dont,"dont"):"");
+    h += section("Cultural etiquette", "", et);
+
+    var pk = Object.keys(PROFILE_LABELS).filter(function(k){ return ti[k] && ti[k].description; });
+    if (pk.length){
+      var pb = '<div class="profiles-detail">';
+      pk.forEach(function(k){ var x = ti[k], sc = x.safety_index; pb += '<div class="pcard"><div class="row"><strong>'+PROFILE_LABELS[k]+'</strong>'+(sc!=null?'<strong>'+sc+'/100</strong>':'')+'</div>'+(sc!=null?'<div class="meter"><span style="width:'+sc+'%;background:'+scoreColor(sc)+'"></span></div>':'')+'<p>'+md(x.description)+'</p></div>'; });
+      pb += '</div>';
+      h += section("Advice by traveler profile", "Score out of 100; higher means fewer concerns", pb);
+      var old = document.getElementById("profiles-basic"); if (old) old.remove();
+    }
+    if (d.last_analyzed_at) h += '<p class="muted">Country report last updated '+esc(fmtDate(d.last_analyzed_at))+'.</p>';
+    document.getElementById("detail").innerHTML = h;
+  }).catch(function(){});
+}
+
+sel.addEventListener("change", function(){
+  render(sel.value);
+  var c = COUNTRIES.find(function(x){ return x.code === sel.value; });
+  var u = new URL(location.href);
+  if (c) u.searchParams.set("country", c.slug); else u.searchParams.delete("country");
+  history.replaceState(null, "", u);
+});
+
+fetch(DATA_URL).then(function(r){ return r.json(); }).then(function(list){
+  COUNTRIES = (list.data || list).slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
+  sel.innerHTML = '<option value="">Choose a destination…</option>' + COUNTRIES.map(function(c){ return '<option value="'+esc(c.code)+'">'+esc(c.name)+'</option>'; }).join("");
+  var q = (new URLSearchParams(location.search).get("country")||"").toLowerCase();
+  var c = q && COUNTRIES.find(function(x){ return x.slug===q || x.code.toLowerCase()===q; });
+  if (c){ sel.value = c.code; render(c.code); }
+}).catch(function(){
+  sel.innerHTML = '<option value="">Country list unavailable</option>';
+  report.innerHTML = '<p class="muted">The country data could not be loaded. Please try again later or contact IRSO@utdallas.edu.</p>';
+});
+</script>
+</body>
+</html>
