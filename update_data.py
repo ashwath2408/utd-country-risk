@@ -15,6 +15,8 @@ Options (environment variables):
                   Countries refreshed longest ago go first, so a small number
                   still cycles through every country over a few days.
   DELAY_SECONDS   pause between requests (default 3) to stay within rate limits.
+  DATA_DIR        folder to write into (default: the "data" folder next to this
+                  script). Use this when the script lives outside the website folder.
 """
 import json
 import os
@@ -25,7 +27,7 @@ import urllib.request
 
 BASE = "https://advisoryatlas.com"
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
+DATA = os.environ.get("DATA_DIR") or os.path.join(HERE, "data")
 DETAIL_DIR = os.path.join(DATA, "countries")
 
 KEY = os.environ.get("AA_API_KEY", "").strip()
